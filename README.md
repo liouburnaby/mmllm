@@ -89,6 +89,7 @@ To specify the model, use the following arguments:
   * 3 Flash: `--model gemini-3-flash-preview`
   * 3.1 Pro: `--model gemini-3.1-pro-preview`
   * 3.1 Flash Lite: `--model gemini-3.1-flash-lite-preview`
+  * 3.5 Flash: `--model gemini-3.5-flash`
 * Claude
   * 3 Haiku: `--model claude-3-haiku-20240307`
   * 3 Sonnet: `--model claude-3-sonnet-20240229`
