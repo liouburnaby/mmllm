@@ -60,6 +60,7 @@ To specify the model, use the following arguments:
   * GPT-5.1: `--model gpt-5.1-2025-11-13`
   * GPT-5.2: `--model gpt-5.2-2025-12-11`
   * GPT-5.4: `--model gpt-5.4-2026-03-05`
+  * GPT-5.5: `--model gpt-5.5-2026-04-23`
 * PaLM 2: `--model palm2`
 * Gemini
   * 1.0 Pro (deprecated on Febrary 18, 2025): `--model gemini-1.0-pro-001`
