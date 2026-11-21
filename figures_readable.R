@@ -8,7 +8,11 @@
 library(ggplot2)
 library(ggrepel)
 
-data <- read.csv("./data/summary_overall_preferences.csv", check.names = F)
+# Optional args: input csv, output folder (defaults: run 1's data/summary_overall_preferences.csv, figures)
+args <- commandArgs(trailingOnly = TRUE)
+infile <- if (length(args) >= 1) args[1] else "./data/summary_overall_preferences.csv"
+outdir <- if (length(args) >= 2) args[2] else "figures"
+data <- read.csv(infile, check.names = F)
 
 euclidean_distance <- function(col1, col2) sqrt(sum((col1 - col2)^2))
 
@@ -50,7 +54,7 @@ gg <- ggplot(distances, aes(x = Distance, y = Label, fill = Group)) +
         axis.text.y = element_text(color = "black", size = 10),
         panel.grid.major.y = element_blank(),
         plot.title.position = "plot")
-ggsave("figures/figure2a_readable.png", plot = gg, width = 8, height = 16, dpi = 150, bg = "white")
+ggsave(file.path(outdir, "figure2a_readable.png"), plot = gg, width = 8, height = 16, dpi = 150, bg = "white")
 
 ## figure 2a, focus models only ########################################
 focus <- distances[distances$Model %in% c(new_models, orig_models), ]
@@ -76,7 +80,7 @@ gg <- ggplot(focus, aes(x = Distance, y = Label, fill = Group)) +
         axis.text.y = element_text(color = "black", size = 12),
         panel.grid.major.y = element_blank(),
         plot.title.position = "plot")
-ggsave("figures/figure2a_focus.png", plot = gg, width = 9, height = 5, dpi = 150, bg = "white")
+ggsave(file.path(outdir, "figure2a_focus.png"), plot = gg, width = 9, height = 5, dpi = 150, bg = "white")
 
 ## figure 2b, PCA with labels on focus models ##########################
 data_t <- t(data[-1])
@@ -103,4 +107,4 @@ gg <- ggplot(df_pca, aes(x = PC1, y = PC2, color = Group)) +
   theme_bw(base_size = 13) +
   theme(legend.position = "top", aspect.ratio = 1,
         axis.text = element_text(color = "black"))
-ggsave("figures/figure2b_focus.png", plot = gg, width = 8, height = 8.6, dpi = 150, bg = "white")
+ggsave(file.path(outdir, "figure2b_focus.png"), plot = gg, width = 8, height = 8.6, dpi = 150, bg = "white")

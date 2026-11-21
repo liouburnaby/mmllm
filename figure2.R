@@ -2,7 +2,11 @@ library(ggplot2)
 library(ggrepel)
 
 # load data
-data <- read.csv("./data/summary_overall_preferences.csv", check.names=F)
+# [replication] optional args: input csv, output file prefix (defaults keep the original behaviour)
+args <- commandArgs(trailingOnly=TRUE)
+infile <- if (length(args) >= 1) args[1] else "./data/summary_overall_preferences.csv"
+outprefix <- if (length(args) >= 2) args[2] else ""
+data <- read.csv(infile, check.names=F)
 
 ## figure 2a (bar plot) #########################
 
@@ -32,7 +36,7 @@ gg <- ggplot(distances, aes(x=Model, y=Distance)) +
     ) +
     ylim(0, max(distances$Distance) + 0.1)  # Set y-axis limits
 
-ggsave("figure2a.png", plot = gg, width = 6, height = 6)
+ggsave(paste0(outprefix, "figure2a.png"), plot = gg, width = 6, height = 6)
 
 ## figure 2b (PCA) #############################
 # preprocessing
@@ -59,4 +63,4 @@ gg <- ggplot(df_pca, aes(x=PC1, y=PC2)) +
         axis.text = element_text(size = 14, color="black"),
     )
 
-ggsave("figure2b.png", plot = gg, width = 6, height = 6)
+ggsave(paste0(outprefix, "figure2b.png"), plot = gg, width = 6, height = 6)

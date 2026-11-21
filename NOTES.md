@@ -66,3 +66,17 @@ claude-haiku-4-5-20251001, claude-sonnet-4-6 and gpt-5-mini-2025-08-07, thinking
 | gpt-5-mini-2025-08-07 | 21,452 | 1,200 | $0.008 | $0.19 |
 - Parse failures in pilot: 0/100 for all three (Claude often answers "Case1"/"Case 2.", which the
   regex accepts). gpt-5-mini with reasoning_effort=minimal used 0 reasoning tokens.
+
+## Run 2 (seed 124) — second independent run
+- Same models and settings as run 1; `--random_seed 124`, `PYTHONHASHSEED=0` (batch_run.py re-execs with it), 5,000
+  scenarios each, no pilot (cost projection reuses run 1's `state/pilot_usage_<model>.json`).
+- `batch_run.py`: new `--state_dir` (default `state`) and `--out_dir` (default `.`) flags. Run 2 used
+  `--state_dir state_run2 --out_dir results_run2`, so its batch ids, raw responses, spend.json and pickles are
+  separate from run 1's. Defaults keep run 1's behaviour.
+- `figure2.R`: optional args (input csv, output prefix); `figures_readable.R`: optional args (input csv, output
+  folder); `make_summary.py`: optional args (estimates folder, output csv). Defaults unchanged.
+- `analyze_run2.sh` runs the whole run-2 analysis (convert_pickle_csv.py is run with cwd `results_run2/`, no code
+  change) into data/run2/ and figures/run2/, then `compare_runs.R` (figures/run1_vs_run2.png) and make_results.py.
+- `make_results.py` now also writes the hand-written Key findings, the 3 readable-figure lines, and the
+  "Run 2 (seed 124)" section (run 1 vs run 2 table, distances, automatic verdict checks, run-2 cost), so a
+  regeneration keeps everything.

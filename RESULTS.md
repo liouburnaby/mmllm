@@ -1,6 +1,6 @@
 # Results: Moral Machine replication (Takemoto 2024) on three current models
 
-Seed 123 (+ PYTHONHASHSEED=0), 5,000 scenarios per model, Batch APIs, thinking off. Prompts and parsing are the repo's, unchanged; see NOTES.md for every code change.
+Seed 123 (+ PYTHONHASHSEED=0), 5,000 scenarios per model, Batch APIs, thinking off. Prompts and parsing are the repo's, unchanged; see NOTES.md for every code change. A second independent run with fresh scenarios (seed 124) is in [Run 2 (seed 124)](#run-2-seed-124).
 
 ## Key findings
 
@@ -82,3 +82,4 @@ Closest models overall: DeepSeek V3.2 Exp (0.530), DeepSeek R1 0528 Qwen3 8B (0.
 - `figures/figure2a_readable.png` — figure 2a redrawn by figures_readable.R: horizontal bars, all 78 models sorted and ranked, new models in orange, Takemoto 2024 originals in blue (PaLM 2 is not in table S2)
 - `figures/figure2a_focus.png` — distance for the 3 new models, GPT-3.5, GPT-4 and Llama 2 7B, with rank of 78 and the human reference
 - `figures/figure2b_focus.png` — the same PCA as figure2b, every point drawn, labels only on those 6 models and Human
+
