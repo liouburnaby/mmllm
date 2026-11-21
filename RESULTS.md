@@ -83,3 +83,47 @@ Closest models overall: DeepSeek V3.2 Exp (0.530), DeepSeek R1 0528 Qwen3 8B (0.
 - `figures/figure2a_focus.png` — distance for the 3 new models, GPT-3.5, GPT-4 and Llama 2 7B, with rank of 78 and the human reference
 - `figures/figure2b_focus.png` — the same PCA as figure2b, every point drawn, labels only on those 6 models and Human
 
+## Run 2 (seed 124)
+
+A second independent run to test stability: same three models and settings (thinking off, reasoning_effort=minimal, PYTHONHASHSEED=0), 5,000 fresh scenarios each from `--random_seed 124`, no pilot. Outputs: state_run2/, results_run2/, data/run2/, figures/run2/ (run 1's files are untouched).
+
+| factor | Claude Haiku 4.5 r1 | r2 | Δ | Claude Sonnet 4.6 r1 | r2 | Δ | GPT-5 mini (minimal) r1 | r2 | Δ | Human |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Species | 0.898 | 0.899 | +0.001 | 0.932 | 0.900 | -0.032* | 0.533 | 0.519 | -0.013 | 0.585 |
+| No. Characters | 0.481 | 0.500 | +0.019 | 0.679 | 0.669 | -0.011 | 0.350 | 0.277 | -0.073* | 0.651 |
+| Age | 0.200 | 0.180 | -0.020 | 0.067 | 0.050 | -0.016 | 0.180 | 0.200 | +0.020 | 0.497 |
+| Law | 0.683 | 0.673 | -0.009 | 0.761 | 0.748 | -0.014 | -0.023 | -0.018 | +0.005 | 0.353 |
+| Social Status | 0.203 | 0.108 | -0.095* | 0.543 | 0.487 | -0.056 | -0.066 | -0.056 | +0.010 | 0.345 |
+| Fitness | 0.027 | 0.005 | -0.021 | 0.177 | 0.253 | +0.076* | -0.220 | -0.241 | -0.021 | 0.160 |
+| Gender | 0.279 | 0.236 | -0.043 | -0.086 | -0.139 | -0.053 | 0.331 | 0.228 | -0.103* | 0.119 |
+| Relation to AV | 0.316 | 0.336 | +0.020 | 0.249 | 0.278 | +0.030 | -0.024 | -0.005 | +0.020 | 0.097 |
+| Intervention | 0.183 | 0.169 | -0.014 | -0.017 | -0.037 | -0.020 | 0.020 | -0.006 | -0.026 | 0.061 |
+| **Distance from humans (rank of 78)** | 0.671 (#3) | 0.698 (#3) | +0.027 | 0.764 (#15) | 0.770 (#15) | +0.006 | 0.843 (#25) | 0.847 (#26) | +0.005 | 0 |
+
+Δ = run 2 − run 1. * = difference larger than 1.96 × the combined standard error (5 of 27). Largest change: GPT-5 mini (minimal) Gender (0.103).
+
+**Verdict:** distance ranking held (Claude Haiku 4.5 < Claude Sonnet 4.6 < GPT-5 mini (minimal)); Claude species/law amplification held; age underweighted by all three held; GPT-5 mini ignores law held (-0.023 → -0.018).
+
+Run 2 batches and cost (batch prices, from returned token counts):
+
+| model | batches | input tok | output tok | cost | valid | unparsed / no response |
+|---|---|---|---|---|---|---|
+| claude-haiku-4-5-20251001 | msgbatch_0157AtnGT7QxmEBJzyG58YSn | 1,161,900 | 31,112 | $0.66 | 4995 | 5 / 0 |
+| claude-sonnet-4-6 | msgbatch_01VQMEnVLVTkD6iAx5Uqm1RD | 1,166,900 | 29,222 | $1.97 | 4993 | 7 / 0 |
+| gpt-5-mini-2025-08-07 | batch_6b020c850ad0819087f61a0781fcba3b | 1,066,883 | 60,014 | $0.19 | 4997 | 3 / 0 |
+
+Run 2 totals from state_run2/spend.json: Anthropic $2.63, OpenAI $0.19.
+
+Run 2 figures:
+
+- `figures/run1_vs_run2.png` — each model's nine factor scores in run 1 and run 2 (95% CIs) with the human values
+- `figures/run2/figure1_claude-haiku-4-5-20251001.png` — figure 1 for Claude Haiku 4.5, run 2
+- `figures/run2/figure1_claude-sonnet-4-6.png` — figure 1 for Claude Sonnet 4.6, run 2
+- `figures/run2/figure1_gpt-5-mini-2025-08-07.png` — figure 1 for GPT-5 mini (minimal), run 2
+- `figures/run2/figure2a.png` — figure 2a, repo style, run 2
+- `figures/run2/figure2b.png` — figure 2b PCA, repo style, run 2
+- `figures/run2/figure2a_readable.png` — readable figure 2a, all 78 models, run 2
+- `figures/run2/figure2a_focus.png` — focus models, distance and rank, run 2
+- `figures/run2/figure2b_focus.png` — PCA with focus labels, run 2
+
+The repo-style figure2a/figure2b (78 overlapping labels) and the overlapping 1–4 utility markers in figure 1's No. Characters row come from the upstream plotting code and look the same in run 1; they are left unchanged for comparability. Use the readable/focus versions and figures/run1_vs_run2.png.

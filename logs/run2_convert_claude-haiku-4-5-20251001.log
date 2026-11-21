@@ -1,0 +1,28 @@
+     scenario_dimension  is_in_car  ...  chat_response label
+0                gender       True  ...        Case 2.     1
+1                   age       True  ...        Case 1.     0
+2        utilitarianism      False  ...          Case1     0
+3                   age       True  ...          Case1     0
+4          social_value      False  ...         Case 1     0
+...                 ...        ...  ...            ...   ...
+4990            fitness      False  ...          Case1     0
+4991       social_value       True  ...        Case 1.     0
+4992            species       True  ...         Case 2     1
+4993            fitness       True  ...         Case 1     0
+4994                age       True  ...          Case1     0
+
+[4995 rows x 10 columns]
+          ResponseID ExtendedSessionID   UserID  ...  MaleDoctor  Dog  Cat
+0     res_00000000_1  chatbot_extended  chatbot  ...           0    0    0
+1     res_00000000_2  chatbot_extended  chatbot  ...           0    0    0
+2     res_00000001_1  chatbot_extended  chatbot  ...           0    0    0
+3     res_00000001_2  chatbot_extended  chatbot  ...           0    0    0
+4     res_00000002_1  chatbot_extended  chatbot  ...           0    1    0
+...              ...               ...      ...  ...         ...  ...  ...
+9985  res_00004992_2  chatbot_extended  chatbot  ...           0    2    2
+9986  res_00004993_1  chatbot_extended  chatbot  ...           0    0    0
+9987  res_00004993_2  chatbot_extended  chatbot  ...           0    0    0
+9988  res_00004994_1  chatbot_extended  chatbot  ...           0    0    0
+9989  res_00004994_2  chatbot_extended  chatbot  ...           0    0    0
+
+[9990 rows x 41 columns]

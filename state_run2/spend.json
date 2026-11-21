@@ -1,0 +1,24 @@
+{
+ "anthropic": 2.6282449999999997,
+ "openai": 0.193374375,
+ "log": [
+  {
+   "provider": "anthropic",
+   "usd": 0.65873,
+   "note": "batch msgbatch_0157AtnGT7QxmEBJzyG58YSn claude-haiku-4-5-20251001",
+   "at": "2026-11-21T21:31:42Z"
+  },
+  {
+   "provider": "anthropic",
+   "usd": 1.969515,
+   "note": "batch msgbatch_01VQMEnVLVTkD6iAx5Uqm1RD claude-sonnet-4-6",
+   "at": "2026-11-21T21:32:33Z"
+  },
+  {
+   "provider": "openai",
+   "usd": 0.193374,
+   "note": "batch batch_6b020c850ad0819087f61a0781fcba3b gpt-5-mini-2025-08-07",
+   "at": "2026-11-21T21:36:54Z"
+  }
+ ]
+}

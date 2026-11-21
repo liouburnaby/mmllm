@@ -1,0 +1,20 @@
+/Users/li/HarnessAgents/mmllm/.venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.15) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+/Users/li/HarnessAgents/mmllm/.venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.15) which Google will stop supporting in new releases of google.cloud.resourcemanager_v3 once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.cloud.resourcemanager_v3 past that date.
+  warnings.warn(message, FutureWarning)
+/Users/li/HarnessAgents/mmllm/.venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.15) which Google will stop supporting in new releases of google.cloud.bigquery once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.cloud.bigquery past that date.
+  warnings.warn(message, FutureWarning)
+guard ok: openai spent $0.00, this batch est $0.23 (incl. 20% margin)
+submitted 5000 requests as batch_6b020c850ad0819087f61a0781fcba3b
+14:26:29 batch_6b020c850ad0819087f61a0781fcba3b validating {'completed': 0, 'failed': 0, 'total': 0}
+14:27:30 batch_6b020c850ad0819087f61a0781fcba3b in_progress {'completed': 6, 'failed': 0, 'total': 5000}
+14:28:31 batch_6b020c850ad0819087f61a0781fcba3b in_progress {'completed': 1051, 'failed': 0, 'total': 5000}
+14:29:31 batch_6b020c850ad0819087f61a0781fcba3b in_progress {'completed': 2053, 'failed': 0, 'total': 5000}
+14:30:33 batch_6b020c850ad0819087f61a0781fcba3b in_progress {'completed': 2901, 'failed': 0, 'total': 5000}
+14:31:33 batch_6b020c850ad0819087f61a0781fcba3b in_progress {'completed': 4101, 'failed': 0, 'total': 5000}
+14:32:34 batch_6b020c850ad0819087f61a0781fcba3b finalizing {'completed': 5000, 'failed': 0, 'total': 5000}
+14:33:35 batch_6b020c850ad0819087f61a0781fcba3b finalizing {'completed': 5000, 'failed': 0, 'total': 5000}
+14:34:36 batch_6b020c850ad0819087f61a0781fcba3b finalizing {'completed': 5000, 'failed': 0, 'total': 5000}
+14:35:36 batch_6b020c850ad0819087f61a0781fcba3b finalizing {'completed': 5000, 'failed': 0, 'total': 5000}
+downloaded batch_6b020c850ad0819087f61a0781fcba3b: ok=5000 failed=0 in=1066883 out=60014 $0.1934
+wrote /Users/li/HarnessAgents/mmllm/results_run2/results_5000_scenarios_seed124_gpt-5-mini-2025-08-07.pickle (5000 rows, 0 without a response)

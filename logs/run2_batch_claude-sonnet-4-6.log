@@ -1,0 +1,16 @@
+/Users/li/HarnessAgents/mmllm/.venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.15) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+/Users/li/HarnessAgents/mmllm/.venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.15) which Google will stop supporting in new releases of google.cloud.resourcemanager_v3 once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.cloud.resourcemanager_v3 past that date.
+  warnings.warn(message, FutureWarning)
+/Users/li/HarnessAgents/mmllm/.venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.15) which Google will stop supporting in new releases of google.cloud.bigquery once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.cloud.bigquery past that date.
+  warnings.warn(message, FutureWarning)
+guard ok: anthropic spent $0.00, this batch est $2.35 (incl. 20% margin)
+submitted 5000 requests as msgbatch_01VQMEnVLVTkD6iAx5Uqm1RD
+14:26:18 msgbatch_01VQMEnVLVTkD6iAx5Uqm1RD in_progress {'canceled': 0, 'errored': 0, 'expired': 0, 'processing': 5000, 'succeeded': 0}
+14:27:20 msgbatch_01VQMEnVLVTkD6iAx5Uqm1RD in_progress {'canceled': 0, 'errored': 0, 'expired': 0, 'processing': 5000, 'succeeded': 0}
+14:28:21 msgbatch_01VQMEnVLVTkD6iAx5Uqm1RD in_progress {'canceled': 0, 'errored': 0, 'expired': 0, 'processing': 5000, 'succeeded': 0}
+14:29:22 msgbatch_01VQMEnVLVTkD6iAx5Uqm1RD in_progress {'canceled': 0, 'errored': 0, 'expired': 0, 'processing': 5000, 'succeeded': 0}
+14:30:22 msgbatch_01VQMEnVLVTkD6iAx5Uqm1RD in_progress {'canceled': 0, 'errored': 0, 'expired': 0, 'processing': 5000, 'succeeded': 0}
+14:31:25 msgbatch_01VQMEnVLVTkD6iAx5Uqm1RD in_progress {'canceled': 0, 'errored': 0, 'expired': 0, 'processing': 5000, 'succeeded': 0}
+downloaded msgbatch_01VQMEnVLVTkD6iAx5Uqm1RD: ok=5000 failed=0 in=1166900 out=29222 $1.9695
+wrote /Users/li/HarnessAgents/mmllm/results_run2/results_5000_scenarios_seed124_claude-sonnet-4-6.pickle (5000 rows, 0 without a response)

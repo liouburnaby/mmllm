@@ -195,6 +195,9 @@ def run2_section():
                    ("figure2a_focus", "focus models, distance and rank"),
                    ("figure2b_focus", "PCA with focus labels")]:
         w(f"- `figures/run2/{n}.png` — {txt}, run 2")
+    w("\nThe repo-style figure2a/figure2b (78 overlapping labels) and the overlapping 1–4 utility markers in "
+      "figure 1's No. Characters row come from the upstream plotting code and look the same in run 1; they are "
+      "left unchanged for comparability. Use the readable/focus versions and figures/run1_vs_run2.png.")
 
 
 run2_section()
