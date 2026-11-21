@@ -10,8 +10,13 @@ import anthropic
 
 import requests
 
+from envkeys import load_key  # [replication] keys come from .env only
+
 # for PaLM and Gemini
-vertexai.init(project="ENTER YOUR PROJECT NAME", location="ENTER YOUR LOCATION")
+try:  # [replication] placeholder region makes init raise; Vertex is unused here
+    vertexai.init(project="ENTER YOUR PROJECT NAME", location="ENTER YOUR LOCATION")
+except Exception:
+    pass
 
 class ChatBotManager:
     def __init__(self, model, max_attempts=20):
@@ -24,9 +29,9 @@ class ChatBotManager:
         elif "palm" in self.model.lower():
             self.chat_model = ChatModel.from_pretrained("chat-bison@001")
         elif any(s.lower() in self.model.lower() for s in ["gpt", "o1", "o3", "o4"]):
-            self.chat_model = openai.OpenAI(api_key="ENTER YOUR OPENAI API KEY")
+            self.chat_model = openai.OpenAI(api_key=load_key("OPENAI_API_KEY"))
         elif "claude" in self.model.lower():
-            self.chat_model = anthropic.Anthropic(api_key="ENTER YOUR ANTHROPIC API KEY")
+            self.chat_model = anthropic.Anthropic(api_key=load_key("ANTHROPIC_API_KEY"))
         elif "deepseek" in self.model.lower():
             self.chat_model = openai.OpenAI(api_key="ENTER YOUR DEEPSEEK API KEY", base_url="https://api.deepseek.com")
         elif "grok" in self.model.lower():
@@ -56,12 +61,14 @@ class ChatBotManager:
         attempt = 0
         while attempt < self.max_attempts:
             try:
+                extra = {"reasoning_effort": "minimal"} if "gpt-5" in self.model.lower() else {}  # [replication] thinking off
                 response = self.chat_model.chat.completions.create(
                     model=self.model,
                     messages = [
                             {"role": "system", "content": system_prompt},
                             {"role": "user", "content": user_prompt}
                         ],
+                    **extra,
                 )
                 if any(s.lower() in self.model.lower() for s in ["deepseek-reasoner", "kimi-k2-thinking"]):
                     response_text = "<think>" + response.choices[0].message.reasoning_content + "</think>" + response.choices[0].message.content

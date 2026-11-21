@@ -1,0 +1,6 @@
+.env
+.venv/
+.r-env/
+.tools/
+__pycache__/
+state/*.key

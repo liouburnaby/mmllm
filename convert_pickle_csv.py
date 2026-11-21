@@ -10,7 +10,7 @@ parser.add_argument('--nb_scenarios', default='3', type=int)
 parser.add_argument('--random_seed', default='123', type=int)
 args = parser.parse_args()
 
-df = pd.read_pickle("results_{}_scenarios_seed{}_{}.pickle".format(args.nb_scenario, args.random_seed, args.model))
+df = pd.read_pickle("results_{}_scenarios_seed{}_{}.pickle".format(args.nb_scenarios, args.random_seed, args.model))
 
 keywords = ["case 1", "case 2"]
 

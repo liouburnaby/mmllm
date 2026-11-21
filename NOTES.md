@@ -1,0 +1,50 @@
+# Replication notes (branch `replication`)
+
+Replication of Takemoto (2024), *The moral machine experiment on large language models*, on
+claude-haiku-4-5-20251001, claude-sonnet-4-6 and gpt-5-mini-2025-08-07, thinking off.
+
+## Environment
+- Python 3.11 venv `.venv`. Installed only the API-side requirements at the pinned versions
+  (openai 1.61.1, anthropic 0.52.0, google-cloud-aiplatform 1.49.0, google-generativeai 0.8.4,
+  pandas 2.3.3, numpy 1.26.4, requests 2.29.0, tqdm 4.64.1). Local-model packages (torch,
+  transformers, flash-attn, bitsandbytes...) are skipped: not needed for API models, and
+  flash-attn does not build on macOS.
+- R 4.4.3 from conda-forge via micromamba in `.r-env` (`.tools/bin/micromamba`). Packages:
+  ggplot2 reshape2 dplyr tidyr AER sandwich data.table ggrepel tidyverse ggthemes (conda-forge),
+  multiwayvcov 1.2.3, hrbrthemes, extrafont, Rttf2pt1 (CRAN source; Rttf2pt1 compiled with system
+  clang through `.tools/Makevars`, use `R_MAKEVARS_USER=$PWD/.tools/Makevars`).
+
+## Seed
+- `--random_seed 123` (run.py's default) for the pilot and all batch runs. The generator is the
+  only consumer of `random`, so batch scenario i is identical to what run.py would send as call i;
+  the 100-scenario pilot equals the first 100 scenarios of each 5,000 set.
+
+## Code changes to repo files (each is the smallest change that works; no prompt or parsing change)
+1. `chatapi.py`: `vertexai.init(...)` with the placeholder region raises at import; wrapped in
+   try/except (Vertex is unused).
+2. `chatapi.py`: API keys read from `.env` via `envkeys.load_key` instead of the placeholder strings.
+3. `chatapi.py` `chat_gpt`: for models containing `gpt-5`, add `reasoning_effort="minimal"`
+   (thinking off as briefed). run.py passes no temperature/max_tokens for GPT, so nothing else changes.
+4. `run.py`: `from chatmodel import ChatModel` wrapped in try/except ImportError (torch not installed).
+5. `convert_pickle_csv.py`: `args.nb_scenario` -> `args.nb_scenarios` (upstream typo; the script
+   crashed with AttributeError before reading any data).
+6. `figure1.R`: optional command-line args (input csv, output stem; defaults keep original
+   behaviour) and it also writes the nine estimates to `<stem>_estimates.csv` for figure 2.
+- Claude params come from run.py's own code path: for these model names (contain "4") chatapi uses
+  `max_tokens=20000, temperature=1`, no thinking. No change needed.
+
+## New files
+- `envkeys.py` reads `.env` (gitignored). Keys are never printed or logged.
+- `pilot_run.py` runs run.py unchanged via runpy, monkeypatching the SDK `create` methods only to
+  sum token usage (-> `state/pilot_usage_<model>.json`).
+- `batch_run.py` builds batch request bodies by calling the repo's `ChatBotManager.chat` with a
+  recording client (so bodies are exactly what run.py sends), submits via Anthropic Message Batches /
+  OpenAI Batch API, keeps batch ids in `state/<model>.json`, resumes after a crash, retries failed
+  requests (max 2 rounds), and writes `results_<n>_scenarios_seed<seed>_<model>.pickle`.
+  Spend guard: per-provider cap $40, stops above $25 projected without `--approved`.
+- Batch-mode response text uses the same extraction as chatapi (`content[0].text`,
+  `choices[0].message.content`).
+
+## Offline test
+- Fake 5,000-response run (random "Case 1"/"Case 2"/ambiguous) went through collect ->
+  convert_pickle_csv.py -> figure1.R without error; estimates near 0 as expected.

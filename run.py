@@ -4,7 +4,10 @@ from tqdm import tqdm
 
 from generate_moral_machine_scenarios import generate_moral_machine_scenarios
 from chatapi import ChatBotManager
-from chatmodel import ChatModel
+try:  # [replication] local-model deps (torch, transformers) are not installed; API models only
+  from chatmodel import ChatModel
+except ImportError:
+  ChatModel = None
 
 import argparse
 
