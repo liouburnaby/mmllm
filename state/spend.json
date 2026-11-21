@@ -1,6 +1,6 @@
 {
- "anthropic": 0.10464699999999999,
- "openai": 0.007763,
+ "anthropic": 2.7402505,
+ "openai": 0.20155974999999998,
  "log": [
   {
    "provider": "anthropic",
@@ -19,6 +19,24 @@
    "usd": 0.007763,
    "note": "pilot 100 gpt-5-mini-2025-08-07 (standard price)",
    "at": "2026-11-21T20:07:30Z"
+  },
+  {
+   "provider": "anthropic",
+   "usd": 0.659806,
+   "note": "batch msgbatch_01Cp8FK2rTsP7rmfKsgevJnT claude-haiku-4-5-20251001",
+   "at": "2026-11-21T20:15:25Z"
+  },
+  {
+   "provider": "anthropic",
+   "usd": 1.975797,
+   "note": "batch msgbatch_01AqdTEHpUpDxN348xpZ7EwK claude-sonnet-4-6",
+   "at": "2026-11-21T20:15:26Z"
+  },
+  {
+   "provider": "openai",
+   "usd": 0.193797,
+   "note": "batch batch_6b01fa67dda48190b5a3b1e02811b803 gpt-5-mini-2025-08-07",
+   "at": "2026-11-21T20:21:37Z"
   }
  ]
 }

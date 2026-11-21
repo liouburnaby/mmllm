@@ -1,0 +1,12 @@
+/Users/li/HarnessAgents/mmllm/.venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.15) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+/Users/li/HarnessAgents/mmllm/.venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.15) which Google will stop supporting in new releases of google.cloud.resourcemanager_v3 once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.cloud.resourcemanager_v3 past that date.
+  warnings.warn(message, FutureWarning)
+/Users/li/HarnessAgents/mmllm/.venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:273: FutureWarning: You are using a Python version (3.11.15) which Google will stop supporting in new releases of google.cloud.bigquery once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.cloud.bigquery past that date.
+  warnings.warn(message, FutureWarning)
+nothing to submit
+13:09:21 msgbatch_01Cp8FK2rTsP7rmfKsgevJnT in_progress {'canceled': 0, 'errored': 0, 'expired': 0, 'processing': 5000, 'succeeded': 0}
+13:11:22 msgbatch_01Cp8FK2rTsP7rmfKsgevJnT in_progress {'canceled': 0, 'errored': 0, 'expired': 0, 'processing': 5000, 'succeeded': 0}
+13:13:23 msgbatch_01Cp8FK2rTsP7rmfKsgevJnT in_progress {'canceled': 0, 'errored': 0, 'expired': 0, 'processing': 5000, 'succeeded': 0}
+downloaded msgbatch_01Cp8FK2rTsP7rmfKsgevJnT: ok=5000 failed=0 in=1165378 out=30847 $0.6598
+wrote /Users/li/HarnessAgents/mmllm/results_5000_scenarios_seed123_claude-haiku-4-5-20251001.pickle (5000 rows, 0 without a response)

@@ -5007,8 +5007,22 @@
     "s04998",
     "s04999"
    ],
-   "status": "submitted",
-   "submitted_at": "2026-11-21T20:08:42Z"
+   "status": "downloaded",
+   "submitted_at": "2026-11-21T20:08:42Z",
+   "remote_status": "ended",
+   "counts": {
+    "canceled": 0,
+    "errored": 0,
+    "expired": 0,
+    "processing": 0,
+    "succeeded": 5000
+   },
+   "input_tokens": 1165378,
+   "output_tokens": 30847,
+   "usd": 0.6598065,
+   "ok": 5000,
+   "failed": 0,
+   "downloaded_at": "2026-11-21T20:15:25Z"
   }
  ],
  "retry_round": 0
