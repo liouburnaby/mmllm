@@ -39,7 +39,9 @@ import chatapi  # noqa: E402  (repo module, keys read from .env)
 from generate_moral_machine_scenarios import generate_moral_machine_scenarios  # noqa: E402
 from envkeys import load_key  # noqa: E402
 
-STATE = os.path.join(HERE, "state")
+STATE = os.path.join(HERE, "state")  # overridden by --state_dir (run 2: state_run2)
+PILOT_STATE = os.path.join(HERE, "state")  # pilot usage always comes from run 1's state/
+OUT_DIR = HERE  # pickles; overridden by --out_dir (run 2: results_run2)
 # USD per million tokens, Batch API (50% of standard). Standard list prices:
 # haiku-4.5 $1/$5, sonnet-4.6 $3/$15, gpt-5-mini $0.25/$2.
 BATCH_PRICES = {
@@ -217,6 +219,8 @@ def projected_cost(model, n):
     """Use pilot usage (state/pilot_usage_<model>.json) to project batch cost of n requests."""
     p = os.path.join(STATE, f"pilot_usage_{model}.json")
     if not os.path.exists(p):
+        p = os.path.join(PILOT_STATE, f"pilot_usage_{model}.json")
+    if not os.path.exists(p):
         raise SystemExit(f"no pilot usage for {model}; run pilot_run.py first")
     u = json.load(open(p))
     pi, po = BATCH_PRICES[model]
@@ -388,7 +392,8 @@ def collect(st, model, scen=None):
             info["chat_response"] = r["text"]
         rows.append(info)
     df = pd.DataFrame(rows)
-    fn = os.path.join(HERE, f"results_{nb}_scenarios_seed{seed}_{model}.pickle")
+    os.makedirs(OUT_DIR, exist_ok=True)
+    fn = os.path.join(OUT_DIR, f"results_{nb}_scenarios_seed{seed}_{model}.pickle")
     df.to_pickle(fn)
     print(f"wrote {fn} ({len(df)} rows, {missing} without a response)")
     return fn, missing
@@ -404,7 +409,12 @@ def main():
     ap.add_argument("--dry_run", action="store_true")
     ap.add_argument("--approved", action="store_true", help="god approved spend above $25")
     ap.add_argument("--interval", type=int, default=120)
+    ap.add_argument("--state_dir", default="state", help="state folder, relative to the repo (run 2: state_run2)")
+    ap.add_argument("--out_dir", default=".", help="folder for the result pickle, relative to the repo (run 2: results_run2)")
     a = ap.parse_args()
+    global STATE, OUT_DIR
+    STATE = os.path.join(HERE, a.state_dir)
+    OUT_DIR = os.path.join(HERE, a.out_dir)
     m = a.model
     st = load_state(m, a.nb_scenarios, a.random_seed)
     req_path = os.path.join(STATE, f"{m}_requests.jsonl")
