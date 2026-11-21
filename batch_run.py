@@ -28,6 +28,13 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
+# The repo's generator samples social-value pairs from list(set(...)), whose order depends on
+# string hash randomization. Pin it so the scenario set is reproducible from the seed.
+HASH_SEED = "0"
+if __name__ == "__main__" and os.environ.get("PYTHONHASHSEED") != HASH_SEED:
+    os.environ["PYTHONHASHSEED"] = HASH_SEED
+    os.execv(sys.executable, [sys.executable] + sys.argv)
+
 import chatapi  # noqa: E402  (repo module, keys read from .env)
 from generate_moral_machine_scenarios import generate_moral_machine_scenarios  # noqa: E402
 from envkeys import load_key  # noqa: E402

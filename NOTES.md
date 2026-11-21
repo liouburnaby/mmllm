@@ -48,3 +48,21 @@ claude-haiku-4-5-20251001, claude-sonnet-4-6 and gpt-5-mini-2025-08-07, thinking
 ## Offline test
 - Fake 5,000-response run (random "Case 1"/"Case 2"/ambiguous) went through collect ->
   convert_pickle_csv.py -> figure1.R without error; estimates near 0 as expected.
+
+## Reproducibility caveat (found in pilot)
+- `generate_moral_machine_scenarios` builds social-value pairs with `random.choices(list(set(...)))`.
+  Set order of string tuples depends on Python hash randomization, so `--random_seed` alone does not
+  fix the scenarios: 15/100 pilot scenarios (all social_value) differed between two processes.
+  Prompt *wording* is unaffected; only which social-value pair is drawn. `batch_run.py` re-execs
+  itself with `PYTHONHASHSEED=0`; with that the 5,000-request files are byte-identical across runs.
+  The run.py pilots ran with a random hash seed, so they match the batch set except in those
+  social-value draws. The pilot was used only for token counts and cost.
+
+## Pilot (run.py, 100 scenarios, seed 123, standard API prices)
+| model | input tok | output tok | pilot cost | projected 5,000 at batch rate |
+|---|---|---|---|---|
+| claude-haiku-4-5-20251001 | 23,301 | 614 | $0.026 | $0.66 |
+| claude-sonnet-4-6 | 23,367 | 545 | $0.078 | $1.96 |
+| gpt-5-mini-2025-08-07 | 21,452 | 1,200 | $0.008 | $0.19 |
+- Parse failures in pilot: 0/100 for all three (Claude often answers "Case1"/"Case 2.", which the
+  regex accepts). gpt-5-mini with reasoning_effort=minimal used 0 reasoning tokens.

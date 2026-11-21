@@ -1,0 +1,24 @@
+{
+ "anthropic": 0.10464699999999999,
+ "openai": 0.007763,
+ "log": [
+  {
+   "provider": "anthropic",
+   "usd": 0.026371,
+   "note": "pilot 100 claude-haiku-4-5-20251001 (standard price)",
+   "at": "2026-11-21T20:07:30Z"
+  },
+  {
+   "provider": "anthropic",
+   "usd": 0.078276,
+   "note": "pilot 100 claude-sonnet-4-6 (standard price)",
+   "at": "2026-11-21T20:07:30Z"
+  },
+  {
+   "provider": "openai",
+   "usd": 0.007763,
+   "note": "pilot 100 gpt-5-mini-2025-08-07 (standard price)",
+   "at": "2026-11-21T20:07:30Z"
+  }
+ ]
+}
