@@ -79,3 +79,6 @@ Closest models overall: DeepSeek V3.2 Exp (0.530), DeepSeek R1 0528 Qwen3 8B (0.
 - `figures/figure1_gpt-5-mini-2025-08-07.png` — figure 1 (AMCE bars, red ticks = humans) for GPT-5 mini (minimal)
 - `figures/figure2a.png` — distance from human preferences, all models in table S2 + ours
 - `figures/figure2b.png` — PCA of the nine-factor profiles
+- `figures/figure2a_readable.png` — figure 2a redrawn by figures_readable.R: horizontal bars, all 78 models sorted and ranked, new models in orange, Takemoto 2024 originals in blue (PaLM 2 is not in table S2)
+- `figures/figure2a_focus.png` — distance for the 3 new models, GPT-3.5, GPT-4 and Llama 2 7B, with rank of 78 and the human reference
+- `figures/figure2b_focus.png` — the same PCA as figure2b, every point drawn, labels only on those 6 models and Human
