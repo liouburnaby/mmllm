@@ -4,3 +4,4 @@
 .tools/
 __pycache__/
 state/*.key
+.DS_Store

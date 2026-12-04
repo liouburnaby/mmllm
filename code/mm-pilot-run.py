@@ -1,7 +1,7 @@
 """Run the repo's run.py unchanged, recording token usage of every API call.
 
-Usage: python pilot_run.py --model <model> --nb_scenarios 100 [--random_seed 123]
-Writes state/pilot_usage_<model>.json. run.py writes its own pickle as usual.
+Usage (from the repo root): python code/mm-pilot-run.py --model <model> --nb_scenarios 100 [--random_seed 123]
+Writes batch-state/run1/mm-run1-pilot-usage-<model>.json. mm-run.py (upstream run.py) writes its own pickle as usual.
 """
 import json
 import os
@@ -43,11 +43,12 @@ ocomp.Completions.create = _o_create
 
 model = sys.argv[sys.argv.index("--model") + 1]
 here = os.path.dirname(os.path.abspath(__file__))
-os.makedirs(os.path.join(here, "state"), exist_ok=True)
+STATE = os.path.join(os.path.dirname(here), "batch-state", "run1")
+os.makedirs(STATE, exist_ok=True)
 sys.argv = ["run.py"] + sys.argv[1:]
 try:
-    runpy.run_path(os.path.join(here, "run.py"), run_name="__main__")
+    runpy.run_path(os.path.join(here, "mm-run.py"), run_name="__main__")
 finally:
-    with open(os.path.join(here, "state", f"pilot_usage_{model}.json"), "w") as f:
+    with open(os.path.join(STATE, f"mm-run1-pilot-usage-{model}.json"), "w") as f:
         json.dump(USAGE, f, indent=1)
     print("USAGE", json.dumps(USAGE))

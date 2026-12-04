@@ -36,7 +36,7 @@ gg <- ggplot(distances, aes(x=Model, y=Distance)) +
     ) +
     ylim(0, max(distances$Distance) + 0.1)  # Set y-axis limits
 
-ggsave(paste0(outprefix, "figure2a.png"), plot = gg, width = 6, height = 6)
+ggsave(paste0(outprefix, "figure2a-distance.png"), plot = gg, width = 6, height = 6)
 
 ## figure 2b (PCA) #############################
 # preprocessing
@@ -63,4 +63,4 @@ gg <- ggplot(df_pca, aes(x=PC1, y=PC2)) +
         axis.text = element_text(size = 14, color="black"),
     )
 
-ggsave(paste0(outprefix, "figure2b.png"), plot = gg, width = 6, height = 6)
+ggsave(paste0(outprefix, "figure2b-pca.png"), plot = gg, width = 6, height = 6)

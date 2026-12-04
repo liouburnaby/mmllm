@@ -1,7 +1,9 @@
 # Run 1 (seed 123) vs run 2 (seed 124): each model's nine factor scores in both runs, plus humans.
-# Run from the repo root: .r-env/bin/Rscript compare_runs.R  ->  figures/run1_vs_run2.png
+# Run from the repo root: .r-env/bin/Rscript code/mm-compare-runs.R  ->  figures/comparison/mm-run1-vs-run2-factor-scores.png
 library(ggplot2)
 
+short <- c("claude-haiku-4-5-20251001" = "claude-haiku-4-5", "claude-sonnet-4-6" = "claude-sonnet-4-6",
+           "gpt-5-mini-2025-08-07" = "gpt-5-mini")
 models <- c("claude-haiku-4-5-20251001" = "Claude Haiku 4.5",
             "claude-sonnet-4-6" = "Claude Sonnet 4.6",
             "gpt-5-mini-2025-08-07" = "GPT-5 mini (minimal)")
@@ -11,8 +13,8 @@ order <- c("Species", "No. Characters", "Age", "Law", "Social Status",
 rows <- list()
 for (m in names(models)) {
   for (run in c("Run 1 (seed 123)", "Run 2 (seed 124)")) {
-    f <- if (startsWith(run, "Run 1")) sprintf("figures/figure1_%s_estimates.csv", m)
-         else sprintf("figures/run2/figure1_%s_estimates.csv", m)
+    r <- if (startsWith(run, "Run 1")) "run1" else "run2"
+    f <- sprintf("data/%s/mm-%s-factor-scores-%s.csv", r, r, short[[m]])
     e <- read.csv(f, check.names = F)
     e$Model <- models[[m]]; e$Run <- run
     rows[[length(rows) + 1]] <- e
@@ -46,4 +48,5 @@ gg <- ggplot(d, aes(x = Estimate, y = Label, colour = Run, shape = Run)) +
   theme(legend.position = "top", axis.text = element_text(colour = "black"),
         strip.text = element_text(size = 12, face = "bold"),
         panel.spacing.x = unit(1.2, "lines"), plot.title.position = "plot")
-ggsave("figures/run1_vs_run2.png", plot = gg, width = 13, height = 5.5, dpi = 150, bg = "white")
+dir.create("figures/comparison", showWarnings = FALSE)
+ggsave("figures/comparison/mm-run1-vs-run2-factor-scores.png", plot = gg, width = 13, height = 5.5, dpi = 150, bg = "white")

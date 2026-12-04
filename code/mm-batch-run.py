@@ -4,16 +4,16 @@ Scenarios come from the repo's generator, drawn exactly as run.py draws them
 (same seed, same sequence of random calls). Request bodies are captured from the
 repo's own chatapi.ChatBotManager by swapping its API client for a recorder, so
 model params, prompt text and message layout are byte-for-byte what run.py sends.
-Results are saved in run.py's pickle format for convert_pickle_csv.py.
+Results are saved in run.py's pickle format for mm-convert-pickle-csv.py (upstream convert_pickle_csv.py).
 
-Phases (state lives in state/<model>.json, so a crash can resume):
+Phases (state lives in batch-state/<run>/mm-<run>-<model>-state.json, so a crash can resume):
   prepare  build requests JSONL (no network)
   submit   submit outstanding requests as a batch (Anthropic or OpenAI)
   poll     wait until batches end, download results
   collect  write results_<n>_scenarios_seed<seed>_<model>.pickle
   all      prepare, submit, poll, retry failures (max 2 rounds), collect
 
-python batch_run.py --model claude-haiku-4-5-20251001 --nb_scenarios 5000 --phase all
+python code/mm-batch-run.py --model claude-haiku-4-5-20251001 --nb_scenarios 5000 --phase all
 """
 import argparse
 import json
@@ -39,9 +39,11 @@ import chatapi  # noqa: E402  (repo module, keys read from .env)
 from generate_moral_machine_scenarios import generate_moral_machine_scenarios  # noqa: E402
 from envkeys import load_key  # noqa: E402
 
-STATE = os.path.join(HERE, "state")  # overridden by --state_dir (run 2: state_run2)
-PILOT_STATE = os.path.join(HERE, "state")  # pilot usage always comes from run 1's state/
-OUT_DIR = HERE  # pickles; overridden by --out_dir (run 2: results_run2)
+ROOT = os.path.dirname(HERE)  # repo root (this file is in code/)
+STATE = os.path.join(ROOT, "batch-state", "run1")  # overridden by --state_dir (run 2: batch-state/run2)
+PILOT_STATE = os.path.join(ROOT, "batch-state", "run1")  # pilot usage always comes from run 1
+OUT_DIR = os.path.join(ROOT, "raw-results", "run1")  # pickles; overridden by --out_dir (run 2: raw-results/run2)
+RUN = "run1"  # file-name tag = basename of the state folder, e.g. mm-run1-<model>-state.json
 # USD per million tokens, Batch API (50% of standard). Standard list prices:
 # haiku-4.5 $1/$5, sonnet-4.6 $3/$15, gpt-5-mini $0.25/$2.
 BATCH_PRICES = {
@@ -113,7 +115,7 @@ def capture_body(model, system_content, user_content):
 
 # ------------------------------------------------------------------ state
 def state_path(model):
-    return os.path.join(STATE, f"{model}.json")
+    return os.path.join(STATE, f"mm-{RUN}-{model}-state.json")
 
 
 def load_state(model, nb, seed):
@@ -133,7 +135,7 @@ def save_state(st):
 
 
 def raw_path(model):
-    return os.path.join(STATE, f"{model}_raw.jsonl")
+    return os.path.join(STATE, f"mm-{RUN}-{model}-raw.jsonl")
 
 
 def load_raw(model):
@@ -155,7 +157,7 @@ def append_raw(model, records):
 
 
 def spend_path():
-    return os.path.join(STATE, "spend.json")
+    return os.path.join(STATE, f"mm-{RUN}-spend.json")
 
 
 def load_spend():
@@ -179,7 +181,7 @@ def cid(i):
 def prepare(model, nb, seed):
     os.makedirs(STATE, exist_ok=True)
     scen = generate_scenarios(nb, seed)
-    path = os.path.join(STATE, f"{model}_requests.jsonl")
+    path = os.path.join(STATE, f"mm-{RUN}-{model}-requests.jsonl")
     with open(path, "w") as f:
         for i, (sc, uc, _) in enumerate(scen):
             body = capture_body(model, sc, uc)
@@ -193,7 +195,7 @@ def prepare(model, nb, seed):
 
 
 def load_requests(model):
-    path = os.path.join(STATE, f"{model}_requests.jsonl")
+    path = os.path.join(STATE, f"mm-{RUN}-{model}-requests.jsonl")
     return [json.loads(l) for l in open(path)]
 
 
@@ -216,12 +218,12 @@ def openai_client():
 
 # ----------------------------------------------------------------- guard
 def projected_cost(model, n):
-    """Use pilot usage (state/pilot_usage_<model>.json) to project batch cost of n requests."""
-    p = os.path.join(STATE, f"pilot_usage_{model}.json")
+    """Use pilot usage (batch-state/run1/mm-run1-pilot-usage-<model>.json) to project batch cost of n requests."""
+    p = os.path.join(STATE, f"mm-{RUN}-pilot-usage-{model}.json")
     if not os.path.exists(p):
-        p = os.path.join(PILOT_STATE, f"pilot_usage_{model}.json")
+        p = os.path.join(PILOT_STATE, f"mm-run1-pilot-usage-{model}.json")
     if not os.path.exists(p):
-        raise SystemExit(f"no pilot usage for {model}; run pilot_run.py first")
+        raise SystemExit(f"no pilot usage for {model}; run code/mm-pilot-run.py first")
     u = json.load(open(p))
     pi, po = BATCH_PRICES[model]
     per = (u["input_tokens"] * pi + u["output_tokens"] * po) / 1e6 / max(u["calls"], 1)
@@ -268,7 +270,7 @@ def submit(st, model, approved, dry_run=False):
         bid = batch.id
     else:
         client = openai_client()
-        path = os.path.join(STATE, f"{model}_upload_{len(st['batches'])}.jsonl")
+        path = os.path.join(STATE, f"mm-{RUN}-{model}-upload-{len(st['batches'])}.jsonl")
         with open(path, "w") as f:
             for l in lines:
                 f.write(json.dumps(l) + "\n")
@@ -409,15 +411,16 @@ def main():
     ap.add_argument("--dry_run", action="store_true")
     ap.add_argument("--approved", action="store_true", help="god approved spend above $25")
     ap.add_argument("--interval", type=int, default=120)
-    ap.add_argument("--state_dir", default="state", help="state folder, relative to the repo (run 2: state_run2)")
-    ap.add_argument("--out_dir", default=".", help="folder for the result pickle, relative to the repo (run 2: results_run2)")
+    ap.add_argument("--state_dir", default="batch-state/run1", help="state folder, relative to the repo root (run 2: batch-state/run2)")
+    ap.add_argument("--out_dir", default="raw-results/run1", help="folder for the result pickle, relative to the repo root (run 2: raw-results/run2)")
     a = ap.parse_args()
-    global STATE, OUT_DIR
-    STATE = os.path.join(HERE, a.state_dir)
-    OUT_DIR = os.path.join(HERE, a.out_dir)
+    global STATE, OUT_DIR, RUN
+    STATE = os.path.join(ROOT, a.state_dir)
+    OUT_DIR = os.path.join(ROOT, a.out_dir)
+    RUN = os.path.basename(os.path.normpath(STATE))
     m = a.model
     st = load_state(m, a.nb_scenarios, a.random_seed)
-    req_path = os.path.join(STATE, f"{m}_requests.jsonl")
+    req_path = os.path.join(STATE, f"mm-{RUN}-{m}-requests.jsonl")
     if a.phase == "prepare" or (a.phase in ("submit", "all") and not os.path.exists(req_path)):
         prepare(m, a.nb_scenarios, a.random_seed)
     if a.phase == "status":

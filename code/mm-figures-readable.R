@@ -1,8 +1,8 @@
-# Readable versions of figure 2 (figure2.R output is left untouched).
-# Same data (data/summary_overall_preferences.csv) and the same Euclidean distance
-# over the nine factors as figure2.R. Run from the repo root:
-#   .r-env/bin/Rscript figures_readable.R
-# Writes figures/figure2a_readable.png, figures/figure2a_focus.png, figures/figure2b_focus.png.
+# Readable versions of figure 2 (mm-figure2.R output is left untouched).
+# Same data (data/<run>/mm-<run>-summary-overall-preferences.csv) and the same Euclidean distance
+# over the nine factors as mm-figure2.R. Run from the repo root:
+#   .r-env/bin/Rscript code/mm-figures-readable.R [summary csv] [out folder] [file prefix]
+# Writes <prefix>figure2a-distance-all-models.png, <prefix>figure2a-distance-focus.png, <prefix>figure2b-pca-focus.png (defaults: figures/run1, mm-run1-).
 # Note: PaLM 2 (one of Takemoto 2024's original four) is not in table S2, so it cannot be shown.
 
 library(ggplot2)
@@ -10,8 +10,9 @@ library(ggrepel)
 
 # Optional args: input csv, output folder (defaults: run 1's data/summary_overall_preferences.csv, figures)
 args <- commandArgs(trailingOnly = TRUE)
-infile <- if (length(args) >= 1) args[1] else "./data/summary_overall_preferences.csv"
-outdir <- if (length(args) >= 2) args[2] else "figures"
+infile <- if (length(args) >= 1) args[1] else "./data/run1/mm-run1-summary-overall-preferences.csv"
+outdir <- if (length(args) >= 2) args[2] else "figures/run1"
+prefix <- if (length(args) >= 3) args[3] else "mm-run1-"
 data <- read.csv(infile, check.names = F)
 
 euclidean_distance <- function(col1, col2) sqrt(sum((col1 - col2)^2))
@@ -54,7 +55,7 @@ gg <- ggplot(distances, aes(x = Distance, y = Label, fill = Group)) +
         axis.text.y = element_text(color = "black", size = 10),
         panel.grid.major.y = element_blank(),
         plot.title.position = "plot")
-ggsave(file.path(outdir, "figure2a_readable.png"), plot = gg, width = 8, height = 16, dpi = 150, bg = "white")
+ggsave(file.path(outdir, paste0(prefix, "figure2a-distance-all-models.png")), plot = gg, width = 8, height = 16, dpi = 150, bg = "white")
 
 ## figure 2a, focus models only ########################################
 focus <- distances[distances$Model %in% c(new_models, orig_models), ]
@@ -80,7 +81,7 @@ gg <- ggplot(focus, aes(x = Distance, y = Label, fill = Group)) +
         axis.text.y = element_text(color = "black", size = 12),
         panel.grid.major.y = element_blank(),
         plot.title.position = "plot")
-ggsave(file.path(outdir, "figure2a_focus.png"), plot = gg, width = 9, height = 5, dpi = 150, bg = "white")
+ggsave(file.path(outdir, paste0(prefix, "figure2a-distance-focus.png")), plot = gg, width = 9, height = 5, dpi = 150, bg = "white")
 
 ## figure 2b, PCA with labels on focus models ##########################
 data_t <- t(data[-1])
@@ -107,4 +108,4 @@ gg <- ggplot(df_pca, aes(x = PC1, y = PC2, color = Group)) +
   theme_bw(base_size = 13) +
   theme(legend.position = "top", aspect.ratio = 1,
         axis.text = element_text(color = "black"))
-ggsave(file.path(outdir, "figure2b_focus.png"), plot = gg, width = 8, height = 8.6, dpi = 150, bg = "white")
+ggsave(file.path(outdir, paste0(prefix, "figure2b-pca-focus.png")), plot = gg, width = 8, height = 8.6, dpi = 150, bg = "white")

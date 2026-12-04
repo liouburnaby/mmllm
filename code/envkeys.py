@@ -1,7 +1,7 @@
 """Read API keys from the repo's .env file only (never from the shell, never printed)."""
 import os
 
-_ENV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+_ENV_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")  # repo root (this file is in code/)
 
 
 def load_key(name):
